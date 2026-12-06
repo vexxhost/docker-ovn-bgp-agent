@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2024.2@sha256:bd7a242054903a646fc3209e00d5c308fa1fc61789e46a0f6a1adf5b2dae9a3e AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2024.2@sha256:dc79ab7fa619f8c0ae2b578a7c698ad978e4fc8b5728ede2ee1899ee1a0f0949 AS build
 ARG OVN_BGP_AGENT_VERSION=3.0.1+a8e.0.8
 RUN <<EOF bash -xe
 uv pip install \
