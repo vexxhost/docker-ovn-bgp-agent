@@ -9,7 +9,7 @@ uv pip install \
         "ovn-bgp-agent[frr_k8s]==${OVN_BGP_AGENT_VERSION}"
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2024.2@sha256:3fff3a57d4ae02d1aa3a42615a6b3f3efd09e7c9892be4cbef2bb901fbcfd622
+FROM ghcr.io/vexxhost/python-base:2024.2@sha256:606ee974b6ac2c98dd03482c16cdbf063989ab3674809e3d1010ae72d7a45de1
 RUN \
     groupadd -g 42424 ovn-bgp-agent && \
     useradd -u 42424 -g 42424 -M -d /var/lib/ovn-bgp-agent -s /usr/sbin/nologin -c "Ovn-bgp-agent User" ovn-bgp-agent && \
