@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.1@sha256:152c7d0dd0bd76ad1fb6457ca2209835122bfe89171925189d5b3b6e67507bbf AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.1@sha256:ca3aad447f1d203f1be679ce3039dcda81d6b5c928ecf77a818f559e0893d205 AS build
 ARG OVN_BGP_AGENT_VERSION=4.0.1+a8e.0.8
 RUN <<EOF bash -xe
 uv pip install \
@@ -9,7 +9,7 @@ uv pip install \
         "ovn-bgp-agent[frr_k8s]==${OVN_BGP_AGENT_VERSION}"
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2025.1@sha256:2a048b1e7eb66e57ba0ce0c73a021f35a54152870c460931a1e8a5c098757d9f
+FROM ghcr.io/vexxhost/python-base:2025.1@sha256:6f98b51a5b467b61bfe8d0dfb86a79e95eb62bb3c0f2cd9da80e94c4e0c247db
 RUN \
     groupadd -g 42424 ovn-bgp-agent && \
     useradd -u 42424 -g 42424 -M -d /var/lib/ovn-bgp-agent -s /usr/sbin/nologin -c "Ovn-bgp-agent User" ovn-bgp-agent && \
